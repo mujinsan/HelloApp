@@ -4,26 +4,22 @@ public class HelloApp {
     public static void main(String[] args){
         String name = "World"; // Default value
 
-        // If arguments are provided
         if (args.length > 0) {
 
             StringBuilder nameBuilder = new StringBuilder();
-            boolean first = true;
 
-            // Enhanced for loop
+            // Append names with comma
             for (String n : args) {
-                if (!first) {
-                    nameBuilder.append(", ");
-                }
-                nameBuilder.append(n);
-                first = false;
+                nameBuilder.append(n).append(", ");
             }
 
-            name = nameBuilder.toString();
+            // Remove trailing ", "
+            if (nameBuilder.length() > 0) {
+                name = nameBuilder.substring(0, nameBuilder.length() - 2);
+            }
         }
 
         // Final output
         System.out.println("Hello, " + name + "!");
-
     }
 }
