@@ -2,15 +2,26 @@ package org.example;
 
 public class HelloApp {
     public static void main(String[] args){
-// Default value (UC3)
-        String name = "World";
+        String name = "World"; // Default value
 
-        // Check if user provided input (UC2)
+        // If names are provided
         if (args.length > 0) {
-            name = args[0];
+
+            StringBuilder nameBuilder = new StringBuilder();
+
+            for (int i = 0; i < args.length; i++) {
+                nameBuilder.append(args[i]);
+
+                // Add comma except for last element
+                if (i < args.length - 1) {
+                    nameBuilder.append(", ");
+                }
+            }
+
+            name = nameBuilder.toString();
         }
 
-        // Output (UC1 + UC2 + UC3)
+        // Final output
         System.out.println("Hello, " + name + "!");
 
     }
