@@ -4,18 +4,19 @@ public class HelloApp {
     public static void main(String[] args){
         String name = "World"; // Default value
 
-        // If names are provided
+        // If arguments are provided
         if (args.length > 0) {
 
             StringBuilder nameBuilder = new StringBuilder();
+            boolean first = true;
 
-            for (int i = 0; i < args.length; i++) {
-                nameBuilder.append(args[i]);
-
-                // Add comma except for last element
-                if (i < args.length - 1) {
+            // Enhanced for loop
+            for (String n : args) {
+                if (!first) {
                     nameBuilder.append(", ");
                 }
+                nameBuilder.append(n);
+                first = false;
             }
 
             name = nameBuilder.toString();
